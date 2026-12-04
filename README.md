@@ -24,7 +24,7 @@ kepanitiaan acara kampus, dan keikutsertaan mahasiswa di dalamnya.
 - [x] Batas maksimal 3 kepanitiaan per mahasiswa
 - [ ] Tampil semua parent beserta child dan sebaliknya
 - [ ] Hitung jumlah parent dari child tertentu
-- [ ] BST: insert, cari, hapus, traversal, min, max, tinggi, jumlah node
+- [x] BST: insert, cari, hapus, traversal, min, max, tinggi, jumlah node
 - [ ] Tambah poin keaktifan, 5 mahasiswa teraktif, kepanitiaan terbanyak per kategori
 
 ## Struktur File
