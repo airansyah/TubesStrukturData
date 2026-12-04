@@ -28,9 +28,9 @@ void insertBST(adrNode &root, adrNode p){
 adrNode findBST(adrNode root, string nim){
     if (root == nullptr){
         return nullptr;
-    } else if (root->nim > p->nim){
+    } else if (root->nim > nim){
         return findBST(root->left,nim);
-    } else if (root->nim < p->nim){
+    } else if (root->nim < nim){
         return findBST(root->right,nim);
     }
     return root;
@@ -48,24 +48,25 @@ adrNode findmaxBST(adrNode root){
     return findmaxBST(root->right);
 }
 adrNode deleteBST(adrNode root, string nim){
-    adrNode x;
-    x = findBST(root,nim);
-    if (x == nullptr){
+    if (root == nullptr){
         return nullptr;
-    } else {
-        if (root->left == nullptr){
-            adrNode temp = root->right;
-            deallocateBST(root);
-            return temp;
-        } else if (root->right == nullptr){
-            adrNode temp = root->left;
-            deallocateBST(root);
-            return temp;
-        } else {
-            adrNode temp = findminBST(root->right);
-            root->nim = temp->nim;
-            root->right = deleteBST(root->right,temp->nim);
-        }
+    } else if (nim < root->nim){
+        root->left = deleteBST(root->left, nim);
+    } else if (nim > root->nim){
+        root->right = deleteBST(root->right, nim);
+    } else if (root->left == nullptr){          
+        adrNode temp = root->right;
+        deallocateBST(root);
+        root = temp;
+    } else if (root->right == nullptr){         
+        adrNode temp = root->left;
+        deallocateBST(root);
+        root = temp;
+    } else {                                    
+        adrNode temp = findminBST(root->right);
+        root->nim = temp->nim;
+        root->mhs = temp->mhs;
+        root->right = deleteBST(root->right, temp->nim);
     }
     return root;
 }
