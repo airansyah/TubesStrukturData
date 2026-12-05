@@ -36,13 +36,13 @@ adrNode findBST(adrNode root, string nim){
     return root;
 }
 adrNode findminBST(adrNode root){
-    if (root->left == nullptr){
+    if (root == nullptr || root->left == nullptr){
         return root;
     }
     return findminBST(root->left);
 }
 adrNode findmaxBST(adrNode root){
-    if (root->right == nullptr){
+    if (root == nullptr || root->right == nullptr){
         return root;
     }
     return findmaxBST(root->right);
