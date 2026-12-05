@@ -31,7 +31,8 @@ kepanitiaan acara kampus, dan keikutsertaan mahasiswa di dalamnya.
 - [x] Tampilkan kepanitiaan dengan anggota terbanyak per kategori
 - [x] Batas maksimal 3 kepanitiaan per mahasiswa
 - [x] I.S./F.S. di setiap subprogram
-- [ ] Menu interaktif di `main.cpp`
+- [x] Menu interaktif di `main.cpp`
+- [x] Data contoh saat program dibuka
 
 ## Bobot Poin Keaktifan
 
@@ -42,6 +43,23 @@ kepanitiaan acara kampus, dan keikutsertaan mahasiswa di dalamnya.
 | Sponsorship | 2 |
 | Jabatan lain | 1 |
 
+## Menu Program
+
+| No | Menu |
+| --- | --- |
+| 1–3 | Tambah mahasiswa, tambah kepanitiaan, daftarkan mahasiswa ke kepanitiaan |
+| 4–6 | Hapus mahasiswa, hapus kepanitiaan, hapus relasi |
+| 7 | Cari data dan cek relasi |
+| 8 | Tampil semua data mahasiswa dan kepanitiaan |
+| 9 | Hitung jumlah kepanitiaan mahasiswa dan jumlah anggota kepanitiaan |
+| 10 | Tambah poin keaktifan |
+| 11 | 5 mahasiswa paling aktif |
+| 12 | Kepanitiaan dengan anggota terbanyak per kategori |
+| 13 | BST: traversal, minimum, maksimum, tinggi, jumlah node, cari NIM |
+
+Input dipisah spasi dalam satu baris, jadi isian tidak boleh mengandung spasi.
+Gunakan garis bawah, misalnya `Wakil_Ketua` atau `Seminar_Nasional`.
+
 ## Struktur File
 
 | File | Isi |
@@ -49,13 +67,15 @@ kepanitiaan acara kampus, dan keikutsertaan mahasiswa di dalamnya.
 | `tubes.h` | Definisi tipe MLL dan prototype subprogram |
 | `tubes.cpp` | Implementasi subprogram MLL dan fitur khusus |
 | `BST.h` | Definisi node BST dan prototype subprogram BST |
-| `BST.cpp` | Implementasi subprogram BST dan penghubung BST-MLL |
+| `BST.cpp` | Implementasi subprogram BST |
+| `data.h` | Prototype prosedur pengisian data contoh |
+| `data.cpp` | Data contoh yang dimuat saat program dibuka |
 | `main.cpp` | Menu interaktif di terminal |
 
 ## Cara Menjalankan
 
 ```bash
-g++ main.cpp tubes.cpp BST.cpp -o tubes
+g++ main.cpp tubes.cpp BST.cpp data.cpp -o tubes
 ./tubes
 ```
 
