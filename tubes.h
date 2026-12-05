@@ -58,29 +58,46 @@ struct listmahasiswa{
     adrmahasiswa first;
 };
 
+
 void createListmahasiswa(listmahasiswa &L);
 void createListkepanitiaan(Listkepanitiaan &L);
- void createListrelasi(ListRelasi &L);
+void createListrelasi(ListRelasi &L);
+
 adrmahasiswa findmahasiswa(listmahasiswa L, string nim);
 adrkepanitiaan findkepanitiaan(Listkepanitiaan L, string kode);
 bool isrelasi(listmahasiswa L, string kepanitiaan, string nim);
+bool iskategori(Listkepanitiaan K, adrkepanitiaan k);
+
+
 adrmahasiswa allocatemahasiswa(infomahasiswa x);
 adrkepanitiaan allocatekepanitiaan(infokepanitiaan x);
 adrrelasi allocaterelasi(infoRelasi x);
-int countrelasi(ListRelasi L);
 void deallocaterelasi(adrrelasi &p);
+
+
+int countmahasiswa(listmahasiswa L, string kode);
+int countrelasi(ListRelasi L);
+int countpoin(adrmahasiswa p);
 
 void insertfirstmahasiswa(listmahasiswa &L, adrmahasiswa p);
 void insertfirstkepanitiaan(Listkepanitiaan &L, adrkepanitiaan p);
 void insertlastrelasi(ListRelasi &R, adrrelasi r);
-
 void tambahrelasi(listmahasiswa &L, Listkepanitiaan &K, string nim, string kode,
                   string id_acara, string divisi, string jabatan, int point_keaktifan);
+void tambahpoin(listmahasiswa &L, string nim, string kode, int poin);
 
+
+void deletemahasiswa(listmahasiswa &L, string nim);
+void deletekepanitiaan(Listkepanitiaan &k, listmahasiswa &L, string kode);
 void deleteallrelasi(ListRelasi &L);
 void hapusrelasikode(ListRelasi &R, string kode);
 void deleterelasi(listmahasiswa &L, string nim, string kode);
-void deletemahasiswa(listmahasiswa &L, string nim);
-void deletekepanitiaan(Listkepanitiaan &k, listmahasiswa &L, string kode);
+
+void showmahasiswa(listmahasiswa L);
+void showkepanitiaan(Listkepanitiaan K, listmahasiswa L);
+int bobotjabatan(string jabatan);
+bool higherrank(adrmahasiswa a, adrmahasiswa b);
+void showtop5(listmahasiswa L);
+void showterbanyakperkategori(Listkepanitiaan K, listmahasiswa L);
 
 #endif // TUBES_H_INCLUDED
