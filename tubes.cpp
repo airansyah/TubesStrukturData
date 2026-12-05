@@ -1,4 +1,5 @@
 #include <iostream>
+#include <iomanip>
 #include "tubes.h"
 #include <string>
 using namespace std;
@@ -340,56 +341,91 @@ void deleterelasi(listmahasiswa &L, string nim, string kode){
 
 void showmahasiswa(listmahasiswa L){
   /* I.S. : telah terdefinisi list L, list L mungkin kosong
-     F.S. : seluruh mahasiswa beserta kepanitiaan yang diikutinya tampil di layar */
+     F.S. : seluruh mahasiswa beserta kepanitiaan yang diikutinya
+            tampil di layar dalam bentuk tabel */
   adrmahasiswa p = L.first;
   if (p == nullptr){
     cout << "Belum ada data mahasiswa" << endl;
   }
+  int nomor = 1;
   while (p != nullptr){
-    cout << p -> info.nim << " | " << p -> info.nama << " | "
-         << p -> info.prodi << " | " << p -> info.angkatan << endl;
+    cout << left
+         << "[" << nomor << "]  "
+         << setw(15) << p -> info.nim
+         << setw(10) << p -> info.nama
+         << setw(4)  << p -> info.prodi
+         << setw(20) << p -> info.angkatan
+         << "Total Poin: " << right << setw(3) << countpoin(p) << endl;
+
     adrrelasi r = p -> relasi.first;
     if (r == nullptr){
-      cout << "   (belum ikut kepanitiaan)" << endl;
+      cout << "      (Belum mengikuti kepanitiaan)" << endl;
     }
     while (r != nullptr){
-      cout << "   - " << r -> kepanitiaan -> info.nama_kepanitiaan
-           << " | divisi: " << r -> info.divisi
-           << " | jabatan: " << r -> info.jabatan
-           << " | poin: " << r -> info.point_keaktifan << endl;
+      cout << left
+           << "      - " << setw(20) << r -> kepanitiaan -> info.nama_kepanitiaan
+           << "Divisi " << setw(10) << r -> info.divisi
+           << setw(14) << r -> info.jabatan
+           << right << setw(3) << r -> info.point_keaktifan << " pts" << endl;
       r = r -> next;
     }
+    cout << endl;
+    nomor++;
     p = p -> next;
   }
 }
 
 void showkepanitiaan(Listkepanitiaan K, listmahasiswa L){
-  /* I.S. : telah terdefinisi list K dan L dan list K mungkin kosong
-     F.S. : seluruh kepanitiaan beserta mahasiswa anggotanya tampil di layar */
+  /* I.S. : telah terdefinisi list K dan L, mungkin kosong
+     F.S. : seluruh kepanitiaan beserta mahasiswa anggotanya
+            tampil di layar dalam bentuk tabel */
+  string garis  = "======================================================================================";
+  string pemisah = "----+------+---------------------+-----------+-----------------------------------------";
+  string kosong = "    |      |                     |           | ";
+
+  cout << endl << garis << endl;
+  cout << " NO | KODE | NAMA KEPANITIAAN    | BIDANG    | ANGGOTA TERDAFTAR (NIM - NAMA)" << endl;
+  cout << garis << endl;
+
   adrkepanitiaan k = K.first;
   if (k == nullptr){
-    cout << "Belum ada data kepanitiaan" << endl;
+    cout << " Belum ada data kepanitiaan" << endl;
+    cout << garis << endl;
   }
+  int nomor = 1;
   while (k != nullptr){
-    cout << k -> info.kode << " | " << k -> info.nama_kepanitiaan
-         << " | " << k -> info.kategori << endl;
-    int jumlah = 0;
+    cout << " " << left << setw(3) << nomor << "| "
+         << setw(5)  << k -> info.kode << "| "
+         << setw(20) << k -> info.nama_kepanitiaan << "| "
+         << setw(10) << k -> info.kategori << "| ";
+
+    bool pertama = true;
     adrmahasiswa p = L.first;
     while (p != nullptr){
       adrrelasi r = p -> relasi.first;
       while (r != nullptr){
         if (r -> kepanitiaan == k){
-          cout << "   - " << p -> info.nim << " | " << p -> info.nama
-               << " | jabatan: " << r -> info.jabatan << endl;
-          jumlah++;
+          if (!pertama){
+            cout << kosong;
+          }
+          cout << "- " << p -> info.nim << " " << p -> info.nama
+               << " (" << r -> info.jabatan << ")" << endl;
+          pertama = false;
         }
         r = r -> next;
       }
       p = p -> next;
     }
-    if (jumlah == 0){
-      cout << "   (belum ada anggota)" << endl;
+    if (pertama){
+      cout << "(belum ada anggota)" << endl;
     }
+
+    if (k -> next == nullptr){
+      cout << garis << endl;
+    } else {
+      cout << pemisah << endl;
+    }
+    nomor++;
     k = k -> next;
   }
 }
