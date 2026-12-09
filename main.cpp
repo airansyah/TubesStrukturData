@@ -15,7 +15,7 @@ int main(){
   int pilihan = -1;
   string nim, kode;
   while (pilihan != 0){
-    cout << "\033[H\033[2J";   // bersihkan layar, kursor ke pojok kiri atas
+    cout << "\033[H\033[2J";   
     cout << "===== KEPANITIAAN ACARA KAMPUS =====" << endl;
     cout << " 1. Tambah mahasiswa" << endl;
     cout << " 2. Tambah kepanitiaan" << endl;
@@ -109,7 +109,7 @@ int main(){
       cout << "Berelasi    : " << (isrelasi(L, kode, nim) ? "ya" : "tidak") << endl;
 
     } else if (pilihan == 8){
-      cout << "\033[H\033[2J";   // menu tampil data: layar dibersihkan dulu
+      cout << "\033[H\033[2J";    
       showmahasiswa(L);
       showkepanitiaan(K, L);
 
@@ -132,15 +132,15 @@ int main(){
       }
 
     } else if (pilihan == 11){
-      cout << "\033[H\033[2J";   // menu tampil data: layar dibersihkan dulu
+      cout << "\033[H\033[2J";   
       showtop5(L);
 
     } else if (pilihan == 12){
-      cout << "\033[H\033[2J";   // menu tampil data: layar dibersihkan dulu
+      cout << "\033[H\033[2J";   
       showterbanyakperkategori(K, L);
 
     } else if (pilihan == 13){
-      cout << "\033[H\033[2J";   // menu tampil data: layar dibersihkan dulu
+      cout << "\033[H\033[2J";   
       if (root == nullptr){
         cout << "BST masih kosong" << endl;
       } else {
@@ -159,11 +159,10 @@ int main(){
       cout << "Menu tidak valid" << endl;
     }
 
-    // tahan hasil di layar sampai pengguna menekan Enter
     if (pilihan != 0){
-      cout << endl << "Tekan Enter untuk kembali ke menu...";
-      cin.ignore(10000, '\n');
-      cin.get();
+      string lanjut;
+      cout << endl << "Ketik apa saja lalu Enter untuk kembali ke menu: ";
+      cin >> lanjut;
     }
   }
   return 0;
