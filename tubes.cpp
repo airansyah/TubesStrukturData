@@ -23,7 +23,7 @@ void createListrelasi(ListRelasi &L){
 }
 
 adrmahasiswa findmahasiswa(listmahasiswa L, string nim){
-  /* I.S. : telah terdefinisi list L dan  nim 
+  /* I.S. : telah terdefinisi list L dan  nim
      F.S. : mengembalikan alamat mahasiswa dengan nim yang di cari atau nullptr jika tidak ditemukan */
   adrmahasiswa p = L.first;
   while(p != nullptr && p -> info.nim != nim){
@@ -33,8 +33,8 @@ adrmahasiswa findmahasiswa(listmahasiswa L, string nim){
 }
 
 adrkepanitiaan findkepanitiaan(Listkepanitiaan L, string kode){
-  /* I.S. : telah terdefinisi list L dan  kode 
-     F.S. : mengembalikan alamat kepanitiaan dengan kode yang dicari 
+  /* I.S. : telah terdefinisi list L dan  kode
+     F.S. : mengembalikan alamat kepanitiaan dengan kode yang dicari
           atau nullptr jika tidak ditemukan */
   adrkepanitiaan p = L.first;
   while(p != nullptr && (p -> info.kode != kode)){
@@ -44,8 +44,8 @@ adrkepanitiaan findkepanitiaan(Listkepanitiaan L, string kode){
 }
 
 bool isrelasi(listmahasiswa L,string kepanitiaan, string nim){
-  /* I.S. : telah terdefinisi list  L, kode kepanitiaan dan nim 
-     F.S. : mengembalikan true jika mahasiswa dengan nim tersebut berelasi 
+  /* I.S. : telah terdefinisi list  L, kode kepanitiaan dan nim
+     F.S. : mengembalikan true jika mahasiswa dengan nim tersebut berelasi
             dengan kepanitiaan berkode tersebut, selain itu false */
   adrmahasiswa p = findmahasiswa(L, nim);
   adrrelasi r = nullptr;
@@ -73,12 +73,12 @@ bool iskategori(Listkepanitiaan K, adrkepanitiaan k){
 }
 
 adrmahasiswa allocatemahasiswa(infomahasiswa x){
-  /* I.S. : telah terdefinisi data mahasiswa x 
-     F.S. : mengembalikan alamat elemen mahasiswa 
+  /* I.S. : telah terdefinisi data mahasiswa x
+     F.S. : mengembalikan alamat elemen mahasiswa
             baru berisi x, dengan next = nullptr dan list relasi kosong */
   adrmahasiswa p = new elmmahasiswa;
   p -> next = nullptr;
-  p -> relasi.first = nullptr; 
+  p -> relasi.first = nullptr;
   p ->info.nim = x.nim;
   p ->info.nama = x.nama;
   p ->info.prodi = x.prodi;
@@ -94,12 +94,12 @@ adrkepanitiaan allocatekepanitiaan(infokepanitiaan x){
   p -> next = nullptr;
   p ->info.kode = x.kode;
   p ->info.nama_kepanitiaan = x.nama_kepanitiaan;
-  p ->info.kategori = x.kategori; 
+  p ->info.kategori = x.kategori;
   return p;
 }
 adrrelasi allocaterelasi(infoRelasi x){
   /* I.S. : telah terdefinisi data relasi x
-     F.S. : mengembalikan alamat elemen 
+     F.S. : mengembalikan alamat elemen
             relasi baru berisi x, dengan next dan penunjuk kepanitiaan = nullptr */
   adrrelasi p = new elmRelasi;
   p -> next = nullptr;
@@ -115,7 +115,7 @@ adrrelasi allocaterelasi(infoRelasi x){
 
 int countmahasiswa(listmahasiswa L, string kode){
   /* I.S. : list L terdefinisi, kode terdefinisi
-     F.S. : mengembalikan jumlah mahasiswa yang 
+     F.S. : mengembalikan jumlah mahasiswa yang
             berelasi dengan kepanitiaan berkode tersebut */
   int n = 0;
   adrmahasiswa p = L.first;
@@ -130,7 +130,7 @@ int countmahasiswa(listmahasiswa L, string kode){
 
 int countrelasi(ListRelasi L){
   /* I.S. : telah terdefinisi list relasi L, List L mungkin kosong
-     F.S. : mengembalikan jumlah elemen relasi di L 
+     F.S. : mengembalikan jumlah elemen relasi di L
             (jumlah kepanitiaan yang diikuti seorang mahasiswa) */
   adrrelasi p = L.first;
   int count = 0;
@@ -197,8 +197,8 @@ void insertlastrelasi(ListRelasi &R, adrrelasi r){
 
 void tambahrelasi(listmahasiswa &L, Listkepanitiaan &K, string nim, string kode, string id_acara, string divisi, string jabatan, int point_keaktifan){
   /* I.S. : telah terdefinisi list L dan K dan  data relasi
-     F.S. : relasi baru ditambahkan di akhir list relasi mahasiswa 
-            jika mahasiswa dan kepanitiaan ada, belum berelasi, dan 
+     F.S. : relasi baru ditambahkan di akhir list relasi mahasiswa
+            jika mahasiswa dan kepanitiaan ada, belum berelasi, dan
             mahasiswa belum mengikuti 3 kepanitiaan; selain itu ditampilkan pesan penolakan dan list tidak berubah */
   adrmahasiswa p = findmahasiswa(L, nim);
   adrkepanitiaan k = findkepanitiaan(K, kode);
@@ -243,7 +243,7 @@ void tambahpoin(listmahasiswa &L, string nim, string kode, int poin){
 }
 
 void deletemahasiswa(listmahasiswa &L, string nim){
-  /* I.S. : telah terdefinisi list L dan nim 
+  /* I.S. : telah terdefinisi list L dan nim
      F.S. : mahasiswa ber-nim tersebut terlepas dari list
             L beserta seluruh relasinya; jika tidak ditemukan, list L tidak berubah */
   adrmahasiswa q = findmahasiswa(L, nim);
@@ -272,8 +272,8 @@ void deletemahasiswa(listmahasiswa &L, string nim){
 }
 
 void deletekepanitiaan(Listkepanitiaan &k, listmahasiswa &L, string kode){
-  /* I.S. : telah terdefinisi list k, list L, dan kode 
-     F.S. : kepanitiaan berkode tersebut terlepas dari k 
+  /* I.S. : telah terdefinisi list k, list L, dan kode
+     F.S. : kepanitiaan berkode tersebut terlepas dari k
             dan relasi yang menunjuk kepanitiaan itu terhapus dari semua mahasiswa; jika tidak ditemukan, list tidak berubah */
   adrkepanitiaan r = findkepanitiaan(k, kode);
   if (r != nullptr){
@@ -303,12 +303,12 @@ void deleteallrelasi(ListRelasi &L){
     p = p -> next;
     deallocaterelasi(temp);
   }
-  L.first = nullptr; 
+  L.first = nullptr;
 }
 
 void hapusrelasikode(ListRelasi &R, string kode){
   /* I.S. : telah terdefinisi list relasi R dan kode
-     F.S. : relasi yang menunjuk kepanitiaan berkode tersebut 
+     F.S. : relasi yang menunjuk kepanitiaan berkode tersebut
             terlepas dari R; jika tidak ada, R tidak berubah */
   if (R.first != nullptr){
     if (R.first -> info.idkepanitiaan == kode){      // kasus: relasi pertama
@@ -327,11 +327,11 @@ void hapusrelasikode(ListRelasi &R, string kode){
       }
     }
   }
-} 
+}
 
 void deleterelasi(listmahasiswa &L, string nim, string kode){
   /* I.S. : telah terdefinisi list L, nim, dan kode
-     F.S. : relasi mahasiswa ber-nim tersebut dengan kepanitiaan 
+     F.S. : relasi mahasiswa ber-nim tersebut dengan kepanitiaan
             berkode tersebut terhapus; jika tidak ada, L tidak berubah */
   adrmahasiswa m = findmahasiswa(L, nim);
   if (m != nullptr){
@@ -342,31 +342,29 @@ void deleterelasi(listmahasiswa &L, string nim, string kode){
 void showmahasiswa(listmahasiswa L){
   /* I.S. : telah terdefinisi list L, list L mungkin kosong
      F.S. : seluruh mahasiswa beserta kepanitiaan yang diikutinya
-            tampil di layar dalam bentuk tabel */
+            tampil di layar */
+  cout << "----------------------------------------------------------" << endl;
+  cout << "  DATA MAHASISWA DAN KEPANITIAAN YANG DIIKUTI" << endl;
+  cout << "----------------------------------------------------------" << endl;
   adrmahasiswa p = L.first;
   if (p == nullptr){
-    cout << "Belum ada data mahasiswa" << endl;
+    cout << "  Belum ada data mahasiswa" << endl;
   }
   int nomor = 1;
   while (p != nullptr){
-    cout << left
-         << "[" << nomor << "]  "
-         << setw(15) << p -> info.nim
-         << setw(10) << p -> info.nama
-         << setw(4)  << p -> info.prodi
-         << setw(20) << p -> info.angkatan
-         << "Total Poin: " << right << setw(3) << countpoin(p) << endl;
-
+    cout << "[" << nomor << "] " << p -> info.nim << " - " << p -> info.nama
+         << " (" << p -> info.prodi << ", " << p -> info.angkatan << ")" << endl;
+    cout << "    Total poin : " << countpoin(p) << endl;
     adrrelasi r = p -> relasi.first;
     if (r == nullptr){
-      cout << "      (Belum mengikuti kepanitiaan)" << endl;
+      cout << "    (Belum mengikuti kepanitiaan)" << endl;
     }
     while (r != nullptr){
-      cout << left
-           << "      - " << setw(20) << r -> kepanitiaan -> info.nama_kepanitiaan
-           << "Divisi " << setw(10) << r -> info.divisi
-           << setw(14) << r -> info.jabatan
-           << right << setw(3) << r -> info.point_keaktifan << " pts" << endl;
+      cout << "    - " << r -> kepanitiaan -> info.nama_kepanitiaan
+           << " | Acara " << r -> info.id_acara
+           << " | Divisi " << r -> info.divisi
+           << " | " << r -> info.jabatan
+           << " | " << r -> info.point_keaktifan << " poin" << endl;
       r = r -> next;
     }
     cout << endl;
@@ -374,57 +372,39 @@ void showmahasiswa(listmahasiswa L){
     p = p -> next;
   }
 }
-
 void showkepanitiaan(Listkepanitiaan K, listmahasiswa L){
-  /* I.S. : telah terdefinisi list K dan L, mungkin kosong
+  /* I.S. : telah terdefinisi list K dan L, List mungkin kosong
      F.S. : seluruh kepanitiaan beserta mahasiswa anggotanya
-            tampil di layar dalam bentuk tabel */
-  string garis  = "======================================================================================";
-  string pemisah = "----+------+---------------------+-----------+-----------------------------------------";
-  string kosong = "    |      |                     |           | ";
-
-  cout << endl << garis << endl;
-  cout << " NO | KODE | NAMA KEPANITIAAN    | BIDANG    | ANGGOTA TERDAFTAR (NIM - NAMA)" << endl;
-  cout << garis << endl;
-
+            tampil di layar */
+  cout << "----------------------------------------------------------" << endl;
+  cout << "  DATA KEPANITIAAN DAN ANGGOTANYA" << endl;
+  cout << "----------------------------------------------------------" << endl;
   adrkepanitiaan k = K.first;
   if (k == nullptr){
-    cout << " Belum ada data kepanitiaan" << endl;
-    cout << garis << endl;
+    cout << "  Belum ada data kepanitiaan" << endl;
   }
   int nomor = 1;
   while (k != nullptr){
-    cout << " " << left << setw(3) << nomor << "| "
-         << setw(5)  << k -> info.kode << "| "
-         << setw(20) << k -> info.nama_kepanitiaan << "| "
-         << setw(10) << k -> info.kategori << "| ";
-
-    bool pertama = true;
+    cout << "[" << nomor << "] " << k -> info.kode << " - " << k -> info.nama_kepanitiaan
+         << " (" << k -> info.kategori << ")" << endl;
+    bool adaanggota = false;
     adrmahasiswa p = L.first;
     while (p != nullptr){
       adrrelasi r = p -> relasi.first;
       while (r != nullptr){
         if (r -> kepanitiaan == k){
-          if (!pertama){
-            cout << kosong;
-          }
-          cout << "- " << p -> info.nim << " " << p -> info.nama
+          cout << "    - " << p -> info.nim << " " << p -> info.nama
                << " (" << r -> info.jabatan << ")" << endl;
-          pertama = false;
+          adaanggota = true;
         }
         r = r -> next;
       }
       p = p -> next;
     }
-    if (pertama){
-      cout << "(belum ada anggota)" << endl;
+    if (!adaanggota){
+      cout << "    (Belum ada anggota)" << endl;
     }
-
-    if (k -> next == nullptr){
-      cout << garis << endl;
-    } else {
-      cout << pemisah << endl;
-    }
+    cout << endl;
     nomor++;
     k = k -> next;
   }
@@ -475,8 +455,11 @@ void showtop5(listmahasiswa L){
       habis = true;
     } else {
       urutan++;
-      cout << urutan << ". " << terbaik -> info.nim << " | " << terbaik -> info.nama
-           << " | total poin: " << countpoin(terbaik) << endl;
+      cout<< urutan << ". " << terbaik -> info.nim << " | " << terbaik -> info.nama<<"\t";;
+      if (countpoin(terbaik) < 10){
+        cout << " ";
+      }
+      cout << countpoin(terbaik) << " poin" << endl;
       sebelum = terbaik;
     }
   }
@@ -506,8 +489,10 @@ void showterbanyakperkategori(Listkepanitiaan K, listmahasiswa L){
         b = b -> next;
       }
 
-      cout << k -> info.kategori << ": " << terbanyak -> info.nama_kepanitiaan
-           << " (" << maks << " anggota)" << endl;
+      cout << "  " << k -> info.kategori << endl;
+      cout << "    Kepanitiaan : " << terbanyak -> info.nama_kepanitiaan << endl;
+      cout << "    Anggota     : " << maks << " anggota" << endl;
+      cout << endl;
     }
     k = k -> next;
   }
