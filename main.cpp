@@ -135,9 +135,24 @@ int main(){
       cout<< "  Kode : ";
       cin >> kode;
       cout<< endl;
-      cout<< "  Mahasiswa   : " << (findmahasiswa(L, nim) != nullptr ? "ada" : "tidak ada") << endl;
-      cout<< "  Kepanitiaan : " << (findkepanitiaan(K, kode) != nullptr ? "ada" : "tidak ada") << endl;
-      cout<< "  Berelasi    : " << (isrelasi(L, kode, nim) ? "ya" : "tidak") << endl;
+      cout<< "  Mahasiswa   : ";
+      if (findmahasiswa(L, nim) != nullptr){
+        cout << "ada" << endl;
+      } else {
+        cout<< "tidak ada" << endl;
+      }
+      cout<< "  Kepanitiaan : ";
+      if (findkepanitiaan(K, kode) != nullptr){
+        cout<< "ada" << endl;
+      } else {
+        cout<< "tidak ada" << endl;
+      }
+      cout<< "  Berelasi    : ";
+      if (isrelasi(L, kode, nim)){
+        cout<< "ya" << endl;
+      } else {
+        cout<< "tidak" << endl;
+      }
 
     }else if (pilihan == 8){
       cout<< "\033[H\033[2J";
