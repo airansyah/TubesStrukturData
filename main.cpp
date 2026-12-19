@@ -37,6 +37,11 @@ int main(){
     cout<< "   11 | 5 mahasiswa paling aktif" << endl;
     cout<< "   12 | Kepanitiaan terbanyak per kategori" << endl;
     cout<< "   13 | BST mahasiswa (pernah jadi panitia)" << endl;
+    cout<< endl;
+    cout<< "  FITUR SARAN" << endl;
+    cout<< "   14 | Rekomendasi kepanitiaan per prodi" << endl;
+    cout<< "   15 | Calon ketua dari poin tertinggi" << endl;
+    cout<< "   16 | Rekap keaktifan per angkatan" << endl;
     cout<< "---------------------------------------------" << endl;
     cout<< "  [0] Keluar        |   Pilih menu: ";
     cin >> pilihan;
@@ -231,6 +236,33 @@ int main(){
           cout << "Belum pernah menjadi panitia" << endl;
         }
       }
+    }else if (pilihan == 14){
+      cout<< "\033[H\033[2J";
+      cout<< "----------------------------------------------------------" << endl;
+      cout<< "  REKOMENDASI KEPANITIAAN PER PRODI" << endl;
+      cout<< "----------------------------------------------------------" << endl;
+      showrekomendasi(L, K);
+      cout<< "----------------------------------------------------------" << endl;
+
+    }else if (pilihan == 15){
+      cout<< "--- CALON KETUA DARI POIN TERTINGGI ---" << endl;
+      cout<< "  Kode : ";
+      cin >> kode;
+      cout<< endl;
+      if (findkepanitiaan(K, kode) == nullptr){
+        cout<< "  Kepanitiaan tidak ditemukan" << endl;
+      } else {
+        showcalonketua(L, kode);
+      }
+
+    }else if (pilihan == 16){
+      cout<< "\033[H\033[2J";
+      cout<< "----------------------------------------------------------" << endl;
+      cout<< "  REKAP KEAKTIFAN PER ANGKATAN" << endl;
+      cout<< "----------------------------------------------------------" << endl;
+      showrekapangkatan(L);
+      cout<< "----------------------------------------------------------" << endl;
+
     }else if (pilihan != 0){
       cout<< "Menu tidak valid" << endl;
     }
