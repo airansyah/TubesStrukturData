@@ -57,6 +57,7 @@ int main(){
         cout<< "NIM sudah terdaftar" << endl;
       } else {
         insertfirstmahasiswa(L, allocatemahasiswa(x));
+        cout << "Mahasiswa ditambahkan" << endl;
       }
 
     }else if (pilihan == 2){
