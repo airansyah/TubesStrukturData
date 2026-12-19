@@ -104,6 +104,7 @@ int main(){
       }
 
     }else if (pilihan == 4){
+      cout<< "--- HAPUS MAHASISWA ---" << endl;
       cout<< "NIM: ";
       cin >> nim;
       if (findmahasiswa(L, nim) == nullptr){
@@ -115,6 +116,7 @@ int main(){
       }
 
     }else if (pilihan == 5){
+    cout<< "--- HAPUS KEPANITIAAN ---" << endl;
       cout<< "Kode: ";
       cin >> kode;
       if (findkepanitiaan(K, kode) == nullptr){
@@ -125,8 +127,11 @@ int main(){
       }
 
     }else if (pilihan == 6){
-      cout<< "NIM, kode: ";
-      cin >> nim >> kode;
+      cout<< "--- HAPUS RELASI ---" << endl;
+      cout<< "  NIM  : ";
+      cin >> nim;
+      cout<< "  Kode : ";
+      cin >> kode;
       if (!isrelasi(L, kode, nim)){
         cout<< "Relasi tidak ditemukan" << endl;
       }else{
@@ -187,8 +192,13 @@ int main(){
 
     }else if (pilihan == 10){
       int poin;
-      cout<< "NIM, kode, poin: ";
-      cin >> nim >> kode >> poin;
+      cout<< "--- TAMBAH POIN KEAKTIFAN ---" << endl;
+      cout<< "  NIM  : ";
+      cin >> nim;
+      cout<< "  Kode : ";
+      cin >> kode;
+      cout<< "  Poin : ";
+      cin >> poin;
       tambahpoin(L, nim, kode, poin);
       if (isrelasi(L, kode, nim) && poin >= 0){
         cout<< "Poin ditambahkan sesuai bobot jabatan" << endl;

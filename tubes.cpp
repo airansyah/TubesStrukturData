@@ -223,7 +223,8 @@ void tambahrelasi(listmahasiswa &L, Listkepanitiaan &K, string nim, string kode,
 
 void tambahpoin(listmahasiswa &L, string nim, string kode, int poin){
   /* I.S. : telah terdefinisi list L, nim, kode, dan poin
-     F.S. : poin keaktifan relasi bertambah sebesar poin dikali bobot jabatan; jika relasi tidak ada atau poin negatif, ditampilkan pesan dan data tidak berubah */
+     F.S. : poin keaktifan relasi bertambah sebesar poin dikali bobot jabatan;
+            jika relasi tidak ada atau poin negatif, ditampilkan pesan dan data tidak berubah */
   adrmahasiswa p = findmahasiswa(L, nim);
   adrrelasi r = nullptr;
   if (p != nullptr){

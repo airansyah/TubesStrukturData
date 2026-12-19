@@ -100,4 +100,10 @@ bool higherrank(adrmahasiswa a, adrmahasiswa b);
 void showtop5(listmahasiswa L);
 void showterbanyakperkategori(Listkepanitiaan K, listmahasiswa L);
 
+int countseprodi(listmahasiswa L, string kode, string prodi);
+bool isprodi(listmahasiswa L, adrmahasiswa m);
+void showrekomendasi(listmahasiswa L, Listkepanitiaan K);
+void showcalonketua(listmahasiswa L, string kode);
+void showrekapangkatan(listmahasiswa L);
+
 #endif // TUBES_H_INCLUDED
