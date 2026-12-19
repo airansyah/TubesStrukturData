@@ -585,9 +585,9 @@ void showcalonketua(listmahasiswa L, string kode){
 
 void showrekapangkatan(listmahasiswa L){
   /* I.S. : list L terdefinisi, mungkin kosong
-     F.S. : untuk setiap angkatan 2021 sampai 2025 yang memiliki mahasiswa,
+     F.S. : untuk setiap angkatan 2000 sampai 2026 yang memiliki mahasiswa,
             jumlah mahasiswa dan total poin keaktifan tampil di layar */
-  for (int th = 2000; th <= 2025; th++){
+  for (int th = 2000; th <= 2026; th++){
     int jumlah = 0;
     int total = 0;
     adrmahasiswa p = L.first;
