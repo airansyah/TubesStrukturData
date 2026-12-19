@@ -497,7 +497,6 @@ void showterbanyakperkategori(Listkepanitiaan K, listmahasiswa L){
   }
 }
 
-
 int countseprodi(listmahasiswa L, string kode, string prodi){
   /* I.S. : list L terdefinisi, kode dan prodi terdefinisi
      F.S. : mengembalikan jumlah mahasiswa ber-prodi tersebut yang mengikuti kepanitiaan berkode tersebut */
@@ -511,6 +510,7 @@ int countseprodi(listmahasiswa L, string kode, string prodi){
   }
   return jumlah;
 }
+
 bool isprodi(listmahasiswa L, adrmahasiswa m){
   /* I.S. : list L terdefinisi, m menunjuk salah satu mahasiswa di L
      F.S. : mengembalikan true jika prodi m sudah muncul pada mahasiswa sebelum m, selain itu false */
@@ -524,6 +524,7 @@ bool isprodi(listmahasiswa L, adrmahasiswa m){
   }
   return ada;
 }
+
 void showrekomendasi(listmahasiswa L, Listkepanitiaan K){
   /* I.S. : list L dan K terdefinisi, mungkin kosong
      F.S. : untuk setiap prodi, kepanitiaan yang paling banyak diikuti mahasiswa prodi tersebut
@@ -555,6 +556,7 @@ void showrekomendasi(listmahasiswa L, Listkepanitiaan K){
     m = m -> next;
   }
 }
+
 void showcalonketua(listmahasiswa L, string kode){
   /* I.S. : list L terdefinisi, kode terdefinisi
      F.S. : NIM, nama, dan poin anggota kepanitiaan berkode tersebut dengan poin tertinggi
@@ -579,6 +581,7 @@ void showcalonketua(listmahasiswa L, string kode){
     cout << "  Calon ketua : " << calon -> info.nim << " " << calon -> info.nama << " (" << maks << " poin)" << endl;
   }
 }
+
 void showrekapangkatan(listmahasiswa L){
   /* I.S. : list L terdefinisi, mungkin kosong
      F.S. : untuk setiap angkatan 2021 sampai 2025 yang memiliki mahasiswa,
