@@ -202,11 +202,11 @@ void tambahrelasi(listmahasiswa &L, Listkepanitiaan &K, string nim, string kode,
   adrmahasiswa p = findmahasiswa(L, nim);
   adrkepanitiaan k = findkepanitiaan(K, kode);
   if (p == nullptr || k == nullptr){
-    cout << "Data mahasiswa atau kepanitiaan tidak ditemukan" << endl;
+    cout<< "Data mahasiswa atau kepanitiaan tidak ditemukan" << endl;
   } else if (isrelasi(L, kode, nim)){
-    cout << "Mahasiswa sudah terdaftar di kepanitiaan ini" << endl;
+    cout<< "Mahasiswa sudah terdaftar di kepanitiaan ini" << endl;
   } else if(countrelasi(p -> relasi) >= 3){
-    cout << "Mahasiswa sudah terdaftar di 3 kepanitiaan" << endl;
+    cout<< "Mahasiswa sudah terdaftar di 3 kepanitiaan" << endl;
   } else if (p != nullptr && k != nullptr){
     infoRelasi x;
     x.idkepanitiaan = kode;
@@ -233,9 +233,9 @@ void tambahpoin(listmahasiswa &L, string nim, string kode, int poin){
     }
   }
   if (r == nullptr){
-    cout << "Mahasiswa tidak terdaftar di kepanitiaan ini" << endl;
+    cout<< "Mahasiswa tidak terdaftar di kepanitiaan ini" << endl;
   } else if (poin < 0){
-    cout << "Poin tidak boleh negatif" << endl;
+    cout<< "Poin tidak boleh negatif" << endl;
   } else {
     r -> info.point_keaktifan = r -> info.point_keaktifan + poin * bobotjabatan(r -> info.jabatan);
   }
@@ -342,31 +342,31 @@ void showmahasiswa(listmahasiswa L){
   /* I.S. : telah terdefinisi list L, list L mungkin kosong
      F.S. : seluruh mahasiswa beserta kepanitiaan yang diikutinya
             tampil di layar */
-  cout << "----------------------------------------------------------" << endl;
-  cout << "  DATA MAHASISWA DAN KEPANITIAAN YANG DIIKUTI" << endl;
-  cout << "----------------------------------------------------------" << endl;
+  cout<< "----------------------------------------------------------" << endl;
+  cout<< "  DATA MAHASISWA DAN KEPANITIAAN YANG DIIKUTI" << endl;
+  cout<< "----------------------------------------------------------" << endl;
   adrmahasiswa p = L.first;
   if (p == nullptr){
-    cout << "  Belum ada data mahasiswa" << endl;
+    cout<< "  Belum ada data mahasiswa" << endl;
   }
   int nomor = 1;
   while (p != nullptr){
-    cout << "[" << nomor << "] " << p -> info.nim << " - " << p -> info.nama
+    cout<< "[" << nomor << "] " << p -> info.nim << " - " << p -> info.nama
          << " (" << p -> info.prodi << ", " << p -> info.angkatan << ")" << endl;
-    cout << "    Total poin : " << countpoin(p) << endl;
+    cout<< "    Total poin : " << countpoin(p) << endl;
     adrrelasi r = p -> relasi.first;
     if (r == nullptr){
-      cout << "    (Belum mengikuti kepanitiaan)" << endl;
+      cout<< "    (Belum mengikuti kepanitiaan)" << endl;
     }
     while (r != nullptr){
-      cout << "    - " << r -> kepanitiaan -> info.nama_kepanitiaan
+      cout<< "    - " << r -> kepanitiaan -> info.nama_kepanitiaan
            << " | Acara " << r -> info.id_acara
            << " | Divisi " << r -> info.divisi
            << " | " << r -> info.jabatan
            << " | " << r -> info.point_keaktifan << " poin" << endl;
       r = r -> next;
     }
-    cout << endl;
+    cout<< endl;
     nomor++;
     p = p -> next;
   }
@@ -375,16 +375,16 @@ void showkepanitiaan(Listkepanitiaan K, listmahasiswa L){
   /* I.S. : telah terdefinisi list K dan L, List mungkin kosong
      F.S. : seluruh kepanitiaan beserta mahasiswa anggotanya
             tampil di layar */
-  cout << "----------------------------------------------------------" << endl;
-  cout << "  DATA KEPANITIAAN DAN ANGGOTANYA" << endl;
-  cout << "----------------------------------------------------------" << endl;
+  cout<< "----------------------------------------------------------" << endl;
+  cout<< "  DATA KEPANITIAAN DAN ANGGOTANYA" << endl;
+  cout<< "----------------------------------------------------------" << endl;
   adrkepanitiaan k = K.first;
   if (k == nullptr){
-    cout << "  Belum ada data kepanitiaan" << endl;
+    cout<< "  Belum ada data kepanitiaan" << endl;
   }
   int nomor = 1;
   while (k != nullptr){
-    cout << "[" << nomor << "] " << k -> info.kode << " - " << k -> info.nama_kepanitiaan
+    cout<< "[" << nomor << "] " << k -> info.kode << " - " << k -> info.nama_kepanitiaan
          << " (" << k -> info.kategori << ")" << endl;
     bool adaanggota = false;
     adrmahasiswa p = L.first;
@@ -392,7 +392,7 @@ void showkepanitiaan(Listkepanitiaan K, listmahasiswa L){
       adrrelasi r = p -> relasi.first;
       while (r != nullptr){
         if (r -> kepanitiaan == k){
-          cout << "    - " << p -> info.nim << " " << p -> info.nama
+          cout<< "    - " << p -> info.nim << " " << p -> info.nama
                << " (" << r -> info.jabatan << ")" << endl;
           adaanggota = true;
         }
@@ -401,9 +401,9 @@ void showkepanitiaan(Listkepanitiaan K, listmahasiswa L){
       p = p -> next;
     }
     if (!adaanggota){
-      cout << "    (Belum ada anggota)" << endl;
+      cout<< "    (Belum ada anggota)" << endl;
     }
-    cout << endl;
+    cout<< endl;
     nomor++;
     k = k -> next;
   }
@@ -494,5 +494,108 @@ void showterbanyakperkategori(Listkepanitiaan K, listmahasiswa L){
       cout << endl;
     }
     k = k -> next;
+  }
+}
+
+
+int countseprodi(listmahasiswa L, string kode, string prodi){
+  /* I.S. : list L terdefinisi, kode dan prodi terdefinisi
+     F.S. : mengembalikan jumlah mahasiswa ber-prodi tersebut yang mengikuti kepanitiaan berkode tersebut */
+  int jumlah = 0;
+  adrmahasiswa p = L.first;
+  while (p != nullptr){
+    if (p -> info.prodi == prodi && isrelasi(L, kode, p -> info.nim)){
+      jumlah++;
+    }
+    p = p -> next;
+  }
+  return jumlah;
+}
+bool isprodi(listmahasiswa L, adrmahasiswa m){
+  /* I.S. : list L terdefinisi, m menunjuk salah satu mahasiswa di L
+     F.S. : mengembalikan true jika prodi m sudah muncul pada mahasiswa sebelum m, selain itu false */
+  bool ada = false;
+  adrmahasiswa a = L.first;
+  while (a != m && !ada){
+    if (a -> info.prodi == m -> info.prodi){
+      ada = true;
+    }
+    a = a -> next;
+  }
+  return ada;
+}
+void showrekomendasi(listmahasiswa L, Listkepanitiaan K){
+  /* I.S. : list L dan K terdefinisi, mungkin kosong
+     F.S. : untuk setiap prodi, kepanitiaan yang paling banyak diikuti mahasiswa prodi tersebut
+            tampil di layar; jika belum ada, ditampilkan tanda - */
+  if (L.first == nullptr){
+    cout << "  Belum ada data mahasiswa" << endl;
+  }
+  adrmahasiswa m = L.first;
+  while (m != nullptr){
+    if (!isprodi(L, m)){
+      adrkepanitiaan terbaik = nullptr;
+      int maks = 0;
+      adrkepanitiaan k = K.first;
+      while (k != nullptr){
+        int jumlah = countseprodi(L, k -> info.kode, m -> info.prodi);
+        if (jumlah > maks){
+          terbaik = k;
+          maks = jumlah;
+        }
+        k = k -> next;
+      }
+      cout << "  " << m -> info.prodi << "\t: ";
+      if (terbaik == nullptr){
+        cout << "-" << endl;
+      } else {
+        cout << terbaik -> info.nama_kepanitiaan << " (" << maks << " mahasiswa)" << endl;
+      }
+    }
+    m = m -> next;
+  }
+}
+void showcalonketua(listmahasiswa L, string kode){
+  /* I.S. : list L terdefinisi, kode terdefinisi
+     F.S. : NIM, nama, dan poin anggota kepanitiaan berkode tersebut dengan poin tertinggi
+            tampil di layar; jika belum ada anggota, ditampilkan pesan */
+  adrmahasiswa calon = nullptr;
+  int maks = -1;
+  adrmahasiswa p = L.first;
+  while (p != nullptr){
+    adrrelasi r = p -> relasi.first;
+    while (r != nullptr){
+      if (r -> info.idkepanitiaan == kode && r -> info.point_keaktifan > maks){
+        calon = p;
+        maks = r -> info.point_keaktifan;
+      }
+      r = r -> next;
+    }
+    p = p -> next;
+  }
+  if (calon == nullptr){
+    cout << "  Belum ada anggota" << endl;
+  } else {
+    cout << "  Calon ketua : " << calon -> info.nim << " " << calon -> info.nama << " (" << maks << " poin)" << endl;
+  }
+}
+void showrekapangkatan(listmahasiswa L){
+  /* I.S. : list L terdefinisi, mungkin kosong
+     F.S. : untuk setiap angkatan 2021 sampai 2025 yang memiliki mahasiswa,
+            jumlah mahasiswa dan total poin keaktifan tampil di layar */
+  for (int th = 2000; th <= 2025; th++){
+    int jumlah = 0;
+    int total = 0;
+    adrmahasiswa p = L.first;
+    while (p != nullptr){
+      if (p -> info.angkatan == th){
+        jumlah++;
+        total = total + countpoin(p);
+      }
+      p = p -> next;
+    }
+    if (jumlah > 0){
+      cout << "  " << th << "\t: " << jumlah << " mahasiswa, total " << total << " poin" << endl;
+    }
   }
 }
